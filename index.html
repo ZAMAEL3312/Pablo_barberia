@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AUREUM | Barbería Premium</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome para Iconos -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        gold: '#D4AF37',
+                        goldhover: '#B5952F',
+                        matte: '#121212',
+                        darkgray: '#1E1E1E',
+                        lightgray: '#2A2A2A'
+                    },
+                    fontFamily: {
+                        sans: ['Montserrat', 'sans-serif'],
+                        serif: ['Cinzel', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        /* Estilos base y utilidades personalizadas */
+        body {
+            background-color: #121212;
+            color: #ffffff;
+        }
+        
+        .gold-gradient-text {
+            background: linear-gradient(to right, #BF953F, #FCF6BA, #B38728, #FBF5B7, #AA771C);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        /* Efecto parallax suave para el hero */
+        .bg-fixed-parallax {
+            background-attachment: fixed;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: cover;
+        }
+
+        /* Botón Dorado */
+        .btn-gold {
+            background: linear-gradient(135deg, #D4AF37 0%, #B5952F 100%);
+            color: #121212;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(212, 175, 55, 0.2);
+        }
+        
+        .btn-gold:hover {
+            background: linear-gradient(135deg, #FFDF73 0%, #D4AF37 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(212, 175, 55, 0.4);
+        }
+
+        /* Hover elegante para tarjetas */
+        .card-hover {
+            transition: all 0.4s ease;
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-5px);
+            border-color: #D4AF37;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+
+        /* Galería Overlay */
+        .gallery-overlay {
+            background: linear-gradient(to top, rgba(18,18,18,0.9) 0%, rgba(18,18,18,0) 100%);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        .group:hover .gallery-overlay {
+            opacity: 1;
+        }
+
+        /* Inputs customizados */
+        input[type="date"]::-webkit-calendar-picker-indicator,
+        input[type="time"]::-webkit-calendar-picker-indicator {
+            filter: invert(0.7) sepia(1) saturate(3) hue-rotate(5deg);
+            cursor: pointer;
+        }
+        select, input {
+            color-scheme: dark;
+        }
+    </style>
+</head>
+<body class="antialiased font-sans">
+
+    <!-- Navbar Sticky -->
+    <nav class="fixed w-full z-50 bg-matte/90 backdrop-blur-md border-b border-lightgray transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="#" class="font-serif text-2xl font-bold tracking-widest text-gold">AUREUM</a>
+            
+            <div class="hidden md:flex space-x-8 text-sm uppercase tracking-wider font-medium text-gray-300">
+                <a href="#hero" class="hover:text-gold transition duration-300">Inicio</a>
+                <a href="#servicios" class="hover:text-gold transition duration-300">Servicios</a>
+                <a href="#galeria" class="hover:text-gold transition duration-300">Galería</a>
+                <a href="#nosotros" class="hover:text-gold transition duration-300">Nosotros</a>
+                <a href="#reseñas" class="hover:text-gold transition duration-300">Reseñas</a>
+            </div>
+            
+            <a href="#reservas" class="hidden md:inline-block px-5 py-2 border border-gold text-gold hover:bg-gold hover:text-matte font-semibold transition duration-300 rounded text-sm uppercase tracking-wide">
+                Reservar
+            </a>
+
+            <!-- Mobile Menu Button -->
+            <button class="md:hidden text-gold text-2xl" id="mobile-menu-btn">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div class="hidden bg-darkgray absolute w-full left-0 border-b border-lightgray" id="mobile-menu">
+            <div class="flex flex-col p-6 space-y-4 text-center">
+                <a href="#servicios" class="hover:text-gold transition">Servicios</a>
+                <a href="#galeria" class="hover:text-gold transition">Galería</a>
+                <a href="#nosotros" class="hover:text-gold transition">Nosotros</a>
+                <a href="#reservas" class="text-gold font-bold">Reservar Cita</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 1️⃣ Sección Hero -->
+    <section id="hero" class="relative h-screen bg-fixed-parallax flex items-center justify-center" 
+             style="background-image: url('https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&q=80');">
+        <div class="absolute inset-0 bg-gradient-to-b from-black/80 via-black/60 to-matte"></div>
+        
+        <div class="relative z-10 text-center px-4 max-w-4xl">
+            <h1 class="font-serif text-5xl md:text-7xl font-bold mb-4 tracking-wider gold-gradient-text drop-shadow-2xl">AUREUM</h1>
+            <p class="text-gray-300 text-lg md:text-2xl font-light mb-2 tracking-widest uppercase">Barbería Premium</p>
+            <div class="w-16 h-0.5 bg-gold mx-auto mb-8"></div>
+            <h2 class="text-2xl md:text-4xl font-serif text-white mb-10 italic">"Más que un corte, una experiencia"</h2>
+            
+            <a href="#reservas" class="btn-gold inline-block px-10 py-4 rounded-sm font-bold uppercase tracking-widest text-lg">
+                Reservar Cita
+            </a>
+        </div>
+    </section>
+
+    <!-- 2️⃣ Sistema de Reservas Integrado -->
+    <section id="reservas" class="py-24 bg-matte">
+        <div class="max-w-4xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <h3 class="text-gold font-serif text-3xl md:text-4xl font-bold mb-4">Agenda tu Experiencia</h3>
+                <p class="text-gray-400">Selecciona tu servicio y horario. Puedes confirmar directamente por WhatsApp.</p>
+            </div>
+            
+            <div class="bg-darkgray p-8 md:p-12 rounded-lg border border-lightgray shadow-2xl">
+                <form id="bookingForm" class="space-y-6">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <!-- Servicio -->
+                        <div class="space-y-2">
+                            <label class="text-sm font-semibold text-gray-300 uppercase tracking-wide">Servicio</label>
+                            <select id="bookService" class="w-full bg-matte border border-lightgray text-white p-3 rounded focus:outline-none focus:border-gold transition appearance-none">
+                                <option value="Corte Clásico ($25)">Corte Clásico - $25</option>
+                                <option value="Degradado Fade ($30)">Degradado (Fade) - $30</option>
+                                <option value="Barba Premium ($20)">Barba Premium - $20</option>
+                                <option value="Combo Corte + Barba ($45)">Combo Corte + Barba - $45</option>
+                            </select>
+                        </div>
+                        
+                        <!-- Barbero (Opcional) -->
+                        <div class="space-y-2">
+                            <label class="text-sm font-semibold text-gray-300 uppercase tracking-wide">Profesional</label>
+                            <select id="bookBarber" class="w-full bg-matte border border-lightgray text-white p-3 rounded focus:outline-none focus:border-gold transition appearance-none">
+                                <option value="Cualquiera">Cualquiera disponible</option>
+                                <option value="Arturo (Maestro Barbero)">Arturo (Maestro Barbero)</option>
+                                <option value="Leonel (Especialista en Fade)">Leonel (Especialista en Fade)</option>
+                            </select>
+                        </div>
+
+                        <!-- Fecha -->
+                        <div class="space-y-2">
+                            <label class="text-sm font-semibold text-gray-300 uppercase tracking-wide">Fecha</label>
+                            <input type="date" id="bookDate" required class="w-full bg-matte border border-lightgray text-white p-3 rounded focus:outline-none focus:border-gold transition">
+                        </div>
+                        
+                        <!-- Hora -->
+                        <div class="space-y-2">
+                            <label class="text-sm font-semibold text-gray-300 uppercase tracking-wide">Hora</label>
+                            <input type="time" id="bookTime" required min="10:00" max="20:00" class="w-full bg-matte border border-lightgray text-white p-3 rounded focus:outline-none focus:border-gold transition">
+                        </div>
+                        
+                        <!-- Nombre -->
+                        <div class="space-y-2 md:col-span-2">
+                            <label class="text-sm font-semibold text-gray-300 uppercase tracking-wide">Tu Nombre</label>
+                            <input type="text" id="bookName" placeholder="Ej. Carlos Mendoza" required class="w-full bg-matte border border-lightgray text-white p-3 rounded focus:outline-none focus:border-gold transition">
+                        </div>
+                    </div>
+                    
+                    <div class="pt-6 flex flex-col md:flex-row gap-4">
+                        <button type="button" onclick="sendWhatsAppBooking()" class="flex-1 bg-[#25D366] hover:bg-[#1DA851] text-white py-4 rounded font-bold uppercase tracking-widest transition duration-300 flex items-center justify-center gap-2">
+                            <i class="fa-brands fa-whatsapp text-xl"></i> Reservar por WhatsApp
+                        </button>
+                        <button type="button" onclick="alert('Sistema de reservas interno en desarrollo. Por favor use el botón de WhatsApp.')" class="flex-1 bg-transparent border border-gold text-gold hover:bg-gold hover:text-matte py-4 rounded font-bold uppercase tracking-widest transition duration-300">
+                            Confirmar en Web
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3️⃣ Sección de Servicios -->
+    <section id="servicios" class="py-24 bg-darkgray">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-gold font-serif text-3xl md:text-5xl font-bold mb-4">Nuestros Servicios</h2>
+                <div class="w-16 h-0.5 bg-gold mx-auto mb-6"></div>
+                <p class="text-gray-400 max-w-2xl mx-auto text-lg">Precisión milimétrica y productos de la más alta calidad para asegurar un acabado impecable.</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Servicio 1 -->
+                <div class="bg-matte border border-lightgray rounded overflow-hidden card-hover group cursor-pointer relative">
+                    <div class="h-64 overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1599351431202-1e0f0137899a?auto=format&fit=crop&q=80" alt="Corte Clásico" class="w-full h-full object-cover group-hover:scale-110 transition duration-700">
+                        <div class="absolute inset-0 bg-black/40 group-hover:bg-black/10 transition duration-500"></div>
+                    </div>
+                    <div class="p-6 text-center">
+                        <h4 class="font-serif text-xl font-bold text-white mb-2">Corte Clásico</h4>
+                        <p class="text-gray-400 text-sm mb-4 h-10">Tijera y máquina tradicional. Elegancia atemporal.</p>
+                        <div class="text-gold font-bold text-2xl border-t border-lightgray pt-4">$25</div>
+                    </div>
+                </div>
+
+                <!-- Servicio 2 -->
+                <div class="bg-matte border border-lightgray rounded overflow-hidden card-hover group cursor-pointer relative">
+                    <div class="h-64 overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1622286342621-4bd786c2447c?auto=format&fit=crop&q=80" alt="Degradado Fade" class="w-full h-full object-cover group-hover:scale-110 transition duration-700">
+                        <div class="absolute inset-0 bg-black/40 group-hover:bg-black/10 transition duration-500"></div>
+                    </div>
+                    <div class="p-6 text-center">
+                        <h4 class="font-serif text-xl font-bold text-white mb-2">Degradado (Fade)</h4>
+                        <p class="text-gray-400 text-sm mb-4 h-10">Transiciones perfectas, líneas limpias y diseño moderno.</p>
+                        <div class="text-gold font-bold text-2xl border-t border-lightgray pt-4">$30</div>
+                    </div>
+                </div>
+
+                <!-- Servicio 3 -->
+                <div class="bg-matte border border-lightgray rounded overflow-hidden card-hover group cursor-pointer relative">
+                    <div class="h-64 overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1532710093739-9470ac1d283c?auto=format&fit=crop&q=80" alt="Barba Premium" class="w-full h-full object-cover group-hover:scale-110 transition duration-700">
+                        <div class="absolute inset-0 bg-black/40 group-hover:bg-black/10 transition duration-500"></div>
+                    </div>
+                    <div class="p-6 text-center">
+                        <h4 class="font-serif text-xl font-bold text-white mb-2">Barba Premium</h4>
+                        <p class="text-gray-400 text-sm mb-4 h-10">Perfilado con navaja, toalla caliente y aceites esenciales.</p>
+                        <div class="text-gold font-bold text-2xl border-t border-lightgray pt-4">$20</div>
+                    </div>
+                </div>
+
+                <!-- Servicio 4 -->
+                <div class="bg-matte border border-lightgray rounded overflow-hidden card-hover group cursor-pointer relative">
+                    <div class="h-64 overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1585747860715-2ba37e788b70?auto=format&fit=crop&q=80" alt="Combo Corte y Barba" class="w-full h-full object-cover group-hover:scale-110 transition duration-700">
+                        <div class="absolute inset-0 bg-black/40 group-hover:bg-black/10 transition duration-500"></div>
+                    </div>
+                    <div class="p-6 text-center">
+                        <h4 class="font-serif text-xl font-bold text-white mb-2">Combo Ejecutivo</h4>
+                        <p class="text-gray-400 text-sm mb-4 h-10">Corte + Barba Premium. La experiencia completa.</p>
+                        <div class="text-gold font-bold text-2xl border-t border-lightgray pt-4">$45</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4️⃣ Galería Antes y Después / Trabajos -->
+    <section id="galeria" class="py-24 bg-matte border-y border-lightgray">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-gold font-serif text-3xl md:text-5xl font-bold mb-4">Portafolio</h2>
+                <div class="w-16 h-0.5 bg-gold mx-auto mb-6"></div>
+                <p class="text-gray-400 max-w-2xl mx-auto text-lg">El resultado de la técnica y la pasión. Desliza sobre las imágenes para ver los detalles.</p>
+            </div>
+            
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                <!-- Imagen 1 -->
+                <div class="relative overflow-hidden rounded group h-64 md:h-80">
+                    <img src="https://images.unsplash.com/photo-1593702275687-f8b402bf1fb5?auto=format&fit=crop&q=80" alt="Corte 1" class="w-full h-full object-cover">
+                    <div class="absolute inset-0 gallery-overlay flex flex-col justify-end p-6">
+                        <h5 class="text-gold font-bold text-lg">Mid Fade Clásico</h5>
+                        <p class="text-sm text-gray-300">Textura superior</p>
+                    </div>
+                </div>
+                <!-- Imagen 2 -->
+                <div class="relative overflow-hidden rounded group h-64 md:h-80">
+                    <img src="https://images.unsplash.com/photo-1503951458645-6431524e1262?auto=format&fit=crop&q=80" alt="Corte 2" class="w-full h-full object-cover">
+                    <div class="absolute inset-0 gallery-overlay flex flex-col justify-end p-6">
+                        <h5 class="text-gold font-bold text-lg">Arreglo de Barba</h5>
+                        <p class="text-sm text-gray-300">Perfilado con navaja</p>
+                    </div>
+                </div>
+                <!-- Imagen 3 -->
+                <div class="relative overflow-hidden rounded group h-64 md:h-80">
+                    <img src="https://images.unsplash.com/photo-1621644026330-8d54279fc705?auto=format&fit=crop&q=80" alt="Corte 3" class="w-full h-full object-cover">
+                    <div class="absolute inset-0 gallery-overlay flex flex-col justify-end p-6">
+                        <h5 class="text-gold font-bold text-lg">Pompadour Moderno</h5>
+                        <p class="text-sm text-gray-300">Volumen y fijación</p>
+                    </div>
+                </div>
+                <!-- Imagen 4 -->
+                <div class="relative overflow-hidden rounded group h-64 md:h-80">
+                    <img src="https://images.unsplash.com/photo-1517832606299-7ae9b620a186?auto=format&fit=crop&q=80" alt="Corte 4" class="w-full h-full object-cover">
+                    <div class="absolute inset-0 gallery-overlay flex flex-col justify-end p-6">
+                        <h5 class="text-gold font-bold text-lg">Skin Fade</h5>
+                        <p class="text-sm text-gray-300">Degradado a cero</p>
+                    </div>
+                </div>
+            </div>
+            <div class="text-center mt-12">
+                <a href="https://instagram.com" target="_blank" class="inline-flex items-center gap-2 text-gray-400 hover:text-gold transition duration-300">
+                    <i class="fa-brands fa-instagram text-xl"></i> Ver más en nuestro Instagram
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5️⃣ Sección Sobre Nosotros -->
+    <section id="nosotros" class="py-24 bg-darkgray">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="flex flex-col lg:flex-row items-center gap-16">
+                
+                <div class="w-full lg:w-1/2 relative">
+                    <div class="absolute inset-0 border-2 border-gold transform translate-x-4 translate-y-4 rounded-lg z-0"></div>
+                    <img src="https://images.unsplash.com/photo-1512496015851-a1c8ca9fd6cc?auto=format&fit=crop&q=80" alt="Barbero trabajando" class="relative z-10 w-full h-[500px] object-cover rounded-lg shadow-2xl grayscale hover:grayscale-0 transition duration-700">
+                </div>
+                
+                <div class="w-full lg:w-1/2">
+                    <h4 class="text-gold font-bold tracking-widest uppercase mb-2 text-sm">La Tradición del Buen Gusto</h4>
+                    <h2 class="text-white font-serif text-4xl md:text-5xl font-bold mb-6">Maestros en el Arte de la Imagen Masculina</h2>
+                    <p class="text-gray-400 mb-6 leading-relaxed text-lg font-light">
+                        En AUREUM no solo cortamos cabello. Restauramos la confianza, esculpimos el carácter y honramos la tradición de la barbería clásica fusionándola con tendencias modernas.
+                    </p>
+                    <p class="text-gray-400 mb-8 leading-relaxed text-lg font-light">
+                        Nuestro espacio está diseñado como un santuario para el hombre moderno. Desde la música seleccionada hasta la bebida de cortesía, cada detalle está pensado para ofrecer un momento de relajación absoluta.
+                    </p>
+                    <div class="flex items-center gap-6 border-l-2 border-gold pl-6">
+                        <div>
+                            <h5 class="text-white font-serif text-2xl font-bold">10+</h5>
+                            <p class="text-gray-500 text-sm uppercase tracking-wider">Años de Exp.</p>
+                        </div>
+                        <div>
+                            <h5 class="text-white font-serif text-2xl font-bold">5000+</h5>
+                            <p class="text-gray-500 text-sm uppercase tracking-wider">Clientes Satisfechos</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 6️⃣ Reseñas -->
+    <section id="reseñas" class="py-24 bg-matte relative overflow-hidden">
+        <!-- Elemento decorativo de fondo -->
+        <div class="absolute top-0 right-0 w-64 h-64 bg-gold opacity-5 rounded-full blur-3xl transform translate-x-1/2 -translate-y-1/2"></div>
+        <div class="absolute bottom-0 left-0 w-96 h-96 bg-gold opacity-5 rounded-full blur-3xl transform -translate-x-1/2 translate-y-1/2"></div>
+        
+        <div class="max-w-7xl mx-auto px-6 relative z-10">
+            <div class="text-center mb-16">
+                <h2 class="text-gold font-serif text-3xl md:text-5xl font-bold mb-4">Lo Que Dicen Nuestros Clientes</h2>
+                <div class="w-16 h-0.5 bg-gold mx-auto mb-6"></div>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Reseña 1 -->
+                <div class="bg-darkgray p-8 rounded border border-lightgray relative card-hover">
+                    <i class="fa-solid fa-quote-right absolute top-6 right-6 text-4xl text-lightgray"></i>
+                    <div class="flex text-gold mb-4 text-sm">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    </div>
+                    <p class="text-gray-300 mb-6 italic font-light">"Increíble atención al detalle. Fui por un corte clásico y el arreglo de barba con toalla caliente es simplemente espectacular. Mi lugar de confianza desde ahora."</p>
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 bg-lightgray rounded-full flex items-center justify-center font-serif font-bold text-gold">AD</div>
+                        <div>
+                            <h5 class="text-white font-bold text-sm">Alejandro Domínguez</h5>
+                            <p class="text-gray-500 text-xs uppercase">Cliente Frecuente</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Reseña 2 -->
+                <div class="bg-darkgray p-8 rounded border border-lightgray relative card-hover">
+                    <i class="fa-solid fa-quote-right absolute top-6 right-6 text-4xl text-lightgray"></i>
+                    <div class="flex text-gold mb-4 text-sm">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    </div>
+                    <p class="text-gray-300 mb-6 italic font-light">"El ambiente es insuperable. Música suave, luces cálidas y un profesionalismo de primera. Leonel hace los mejores fades de la ciudad."</p>
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 bg-lightgray rounded-full flex items-center justify-center font-serif font-bold text-gold">MR</div>
+                        <div>
+                            <h5 class="text-white font-bold text-sm">Martín Rodríguez</h5>
+                            <p class="text-gray-500 text-xs uppercase">Cliente Nuevo</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Reseña 3 -->
+                <div class="bg-darkgray p-8 rounded border border-lightgray relative card-hover">
+                    <i class="fa-solid fa-quote-right absolute top-6 right-6 text-4xl text-lightgray"></i>
+                    <div class="flex text-gold mb-4 text-sm">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    </div>
+                    <p class="text-gray-300 mb-6 italic font-light">"No es solo ir a cortarse el pelo, es todo el trato premium. El whisky de cortesía y la precisión con la navaja valen cada centavo."</p>
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 bg-lightgray rounded-full flex items-center justify-center font-serif font-bold text-gold">JS</div>
+                        <div>
+                            <h5 class="text-white font-bold text-sm">Javier Suárez</h5>
+                            <p class="text-gray-500 text-xs uppercase">Cliente VIP</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7️⃣ Footer: Mapa, Horarios y Contacto -->
+    <footer class="bg-[#0a0a0a] pt-16 border-t border-gold/20">
+        <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-3 gap-12 mb-12">
+            
+            <!-- Branding -->
+            <div>
+                <a href="#" class="font-serif text-3xl font-bold tracking-widest text-gold mb-4 block">AUREUM</a>
+                <p class="text-gray-500 text-sm leading-relaxed mb-6">
+                    Redefiniendo el cuidado personal masculino con técnicas tradicionales y un enfoque contemporáneo. Tu imagen, nuestra obra de arte.
+                </p>
+                <div class="flex space-x-4">
+                    <a href="#" class="w-10 h-10 rounded bg-darkgray flex items-center justify-center text-gray-400 hover:text-white hover:bg-gold transition duration-300">
+                        <i class="fa-brands fa-instagram"></i>
+                    </a>
+                    <a href="#" class="w-10 h-10 rounded bg-darkgray flex items-center justify-center text-gray-400 hover:text-white hover:bg-gold transition duration-300">
+                        <i class="fa-brands fa-facebook-f"></i>
+                    </a>
+                    <a href="#" class="w-10 h-10 rounded bg-darkgray flex items-center justify-center text-gray-400 hover:text-white hover:bg-gold transition duration-300">
+                        <i class="fa-brands fa-tiktok"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Horarios y Contacto -->
+            <div>
+                <h4 class="text-white font-serif font-bold mb-6 uppercase tracking-wider text-sm border-b border-lightgray pb-2 inline-block">Contacto y Horarios</h4>
+                <ul class="text-gray-400 text-sm space-y-3 mb-6">
+                    <li class="flex items-center gap-3"><i class="fa-solid fa-location-dot text-gold w-4"></i> Av. Elegancia 123, Distrito Financiero</li>
+                    <li class="flex items-center gap-3"><i class="fa-solid fa-phone text-gold w-4"></i> +1 (234) 567-8900</li>
+                    <li class="flex items-center gap-3"><i class="fa-solid fa-envelope text-gold w-4"></i> reservas@aureum.com</li>
+                </ul>
+                <div class="bg-darkgray p-4 rounded text-sm text-gray-400 border border-lightgray">
+                    <div class="flex justify-between mb-2"><span>Lunes - Viernes</span> <span class="text-gold font-medium">10:00 AM - 8:00 PM</span></div>
+                    <div class="flex justify-between mb-2"><span>Sábados</span> <span class="text-gold font-medium">9:00 AM - 7:00 PM</span></div>
+                    <div class="flex justify-between"><span>Domingos</span> <span class="text-red-500 font-medium">Cerrado</span></div>
+                </div>
+            </div>
+
+            <!-- Mapa Integrado -->
+            <div class="h-64 rounded overflow-hidden border border-lightgray">
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1m3!1d15000!2d-73.98!3d40.75!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zNDDCsDQ1JzAwLjAiTiA3M8KwNTgnNDguMCJX!5e0!3m2!1ses!2s!4v1600000000000!5m2!1ses!2s" width="100%" height="100%" style="border:0; filter: grayscale(100%) invert(90%) contrast(1.2);" allowfullscreen="" loading="lazy"></iframe>
+            </div>
+
+        </div>
+        
+        <div class="bg-black py-4 text-center border-t border-lightgray">
+            <p class="text-gray-600 text-xs uppercase tracking-widest">&copy; 2024 Aureum Barbería. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <!-- Botón Flotante WhatsApp -->
+    <a href="https://wa.me/1234567890" target="_blank" class="fixed bottom-6 right-6 bg-[#25D366] text-white w-14 h-14 rounded-full flex items-center justify-center text-3xl shadow-[0_4px_15px_rgba(37,211,102,0.4)] hover:scale-110 hover:bg-[#1DA851] transition-all duration-300 z-50">
+        <i class="fa-brands fa-whatsapp"></i>
+    </a>
+
+    <!-- Scripts -->
+    <script>
+        // Lógica del menú móvil
+        const btn = document.getElementById('mobile-menu-btn');
+        const menu = document.getElementById('mobile-menu');
+
+        btn.addEventListener('click', () => {
+            menu.classList.toggle('hidden');
+        });
+
+        // Lógica para enviar reserva por WhatsApp
+        function sendWhatsAppBooking() {
+            // Validar campos
+            const name = document.getElementById('bookName').value;
+            const date = document.getElementById('bookDate').value;
+            const time = document.getElementById('bookTime').value;
+            const service = document.getElementById('bookService').value;
+            const barber = document.getElementById('bookBarber').value;
+
+            if(!name || !date || !time) {
+                alert('Por favor, completa tu nombre, fecha y hora para realizar la reserva.');
+                return;
+            }
+
+            // Formatear el mensaje
+            const phoneNumber = "1234567890"; // Reemplazar con el número real
+            const message = `¡Hola Aureum! 🎩 Me gustaría agendar una cita.%0A%0A*Detalles:*%0A👤 Nombre: ${name}%0A✂️ Servicio: ${service}%0A💈 Barbero: ${barber}%0A📅 Fecha: ${date}%0A⏰ Hora: ${time}%0A%0A¿Tienen disponibilidad?`;
+            
+            const whatsappUrl = `https://wa.me/${phoneNumber}?text=${message}`;
+            
+            // Abrir WhatsApp
+            window.open(whatsappUrl, '_blank');
+        }
+
+        // Efecto visual Navbar al hacer scroll
+        window.addEventListener('scroll', () => {
+            const nav = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                nav.classList.add('shadow-lg', 'bg-matte/95');
+                nav.classList.remove('bg-matte/90');
+            } else {
+                nav.classList.remove('shadow-lg', 'bg-matte/95');
+                nav.classList.add('bg-matte/90');
+            }
+        });
+
+        // Configurar fecha mínima del calendario al día de hoy
+        const today = new Date().toISOString().split('T')[0];
+        document.getElementById('bookDate').setAttribute('min', today);
+    </script>
+</body>
+</html>
+
